@@ -1,3 +1,5 @@
+// DMA Code
+
 module dma(
     input clk,rst,strtop, // Start operation from CPU to DMA
     input [7:0] length, // Length specifies No of Bytes to be transferred. NOTE: 8 bits not 32 bits 
@@ -296,57 +298,3 @@ endmodule
 
 // Startop, should it be maintained by the cpu throughout the process or should it just trigger once and then turn off.
 // Latter requires changes in our architecture.
-
-
-module dmatb;
-    reg clk,rst,strtop; 
-    reg [7:0] length; 
-    reg [31:0] src_addr,dest_addr;
-    wire  doneop_r,doneop_w;
- 
-    wire [31:0] AWADDR;
-    wire [7:0] AWLEN;                   
-    wire [2:0] AWSIZE;              
-    wire [1:0] AWBURST;
-    wire [3:0] AWID;
-    wire AWVALID;
-    reg AWREADY;
-      
-    wire [31:0] WDATA;
-    wire [3:0] WSTRB;             
-    wire WLAST, WVALID;
-    reg WREADY;
-    
-    reg [1:0]BRESP;
-    reg [3:0]BID;                  
-    reg BVALID;
-    wire BREADY;                     
-     
-    wire [31:0] ARADDR;
-    wire [7:0] ARLEN;
-    wire [2:0] ARSIZE;
-    wire [1:0] ARBURST;               
-    wire [3:0] ARID;
-    wire ARVALID;
-    reg ARREADY;
-    
-    wire RREADY;
-    reg [31:0] RDATA;
-    reg [1:0]RRESP;
-    reg [3:0]RID;                        
-    reg RLAST,RVALID;
-    
-    dma d1(clk,rst,strtop,length,src_addr,dest_addr,doneop_r,doneop_w,AWADDR,AWLEN, AWSIZE,AWBURST,AWID,AWVALID,AWREADY,WDATA,WSTRB,WLAST, WVALID,WREADY,BRESP,BID,BVALID,BREADY,ARADDR,ARLEN, ARSIZE,ARBURST,ARID,ARVALID,ARREADY,RREADY,RDATA,RRESP,RID,RLAST,RVALID);
-    
-    initial begin
-        clk = 1'b0;
-        rst = 1'b1;
-        $monitor("%b | %b | %b | %b | %b |%b | %b | ",AWADDR,ARADDR,ARLEN, ARBURST, RREADY, d1.curtrdlength,d1.curtrdaddr);
-        #19 rst = 1'b0;
-        strtop = 1'b1; length = 8'd16;
-        src_addr = 32'd19; dest_addr = 32'd50; #7 ARREADY = 1'b1;
-        #15 strtop = 1'b0;
-        #990 $finish;
-    end
-    always #5 clk = ~clk;
-endmodule
