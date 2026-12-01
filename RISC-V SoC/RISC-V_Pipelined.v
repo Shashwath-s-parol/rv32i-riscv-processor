@@ -1,3 +1,5 @@
+// Pipelined RISC-V Code
+
 module risc(
     input clk,rst
     );
@@ -38,88 +40,3 @@ module risc(
         pc_mem,we_wb,datamemsig_wb,rd_wb,sizectrl_wb,readvalue_wb,aludata_wb,immediate_wb,pcplus4_wb); 
 
 endmodule
-
-module risctb;
-
-    reg clk,reset;
-    
-    risc cpu1(clk,reset);
-    
-initial begin
-//    cpu1.r1.registers[1] = 32'd95;
-//    cpu1.r1.registers[2] = 32'd96;
-//    cpu1.r1.registers[3] = 32'd4;
-//    cpu1.r1.registers[4] = 32'd10;
-
-    // cpu1.d1.datamem[100] = 32'd9;
-    // cpu1.d1.datamem[101] = 32'd0;
-    // cpu1.d1.datamem[102] = 32'd0;
-    // cpu1.d1.datamem[103] = 32'd0;
-
-    reset = 1'b1;
-    clk = 1'b0;
-
-    cpu1.pc1.pc = 32'd0;
-//    cpu1.im1.instr_memory[0] = 32'b00000000101000000000000010010011;
-//    cpu1.im1.instr_memory[1] = 32'b00000001010000000000000100010011;
-//    cpu1.im1.instr_memory[2] = 32'b00000000001000001000000110110011;
-//    cpu1.im1.instr_memory[3] = 32'b01000000000100011000001000110011;
-
-//        $monitor(
-//    "t=%0t PC=%h nextPC=%h instr=%h rst=%b",
-//    $time, cpu1.pc, cpu1.nextpc,
-//    cpu1.instruction, reset
-//);
-    #10 reset = 1'b0;   
-
-    #900;
-
-    $display("x1 = %0d", cpu1.r1.registers[1]);
-    $display("x2 = %0d", cpu1.r1.registers[2]);
-    $display("x3 = %0d", cpu1.r1.registers[3]);
-    $display("x4 = %0d", cpu1.r1.registers[4]);
-    $display("imm = %0d", cpu1.i1.immediate);
-    $display("pc = %0d", cpu1.pc1.pc);
-
-//     $display("mem = %0d", cpu1.d1.datamem[10]);
-//     $display("mem = %0d", cpu1.d1.datamem[11]);
-//     $display("mem = %0d", cpu1.d1.datamem[12]);
-//     $display("mem = %0d", cpu1.d1.datamem[9]);
-
-//    $display(
-//        "t=%0t | ID: rs1=%d rs2=%d | EX: rd=%d opa=%d opb=%d | ALU=%d | stall=%b",
-//        $time,
-//        cpu1.rs1,
-//        cpu1.rs2,
-//        cpu1.rd_ex,
-//        cpu1.opa_ex,
-//        cpu1.opb_ex,
-//        cpu1.data,
-//        cpu1.stall
-//    );
-    
-    #50 $finish;
-end   
-always #18 clk = ~clk;
-
-
-endmodule
-
-
-
-
-         /*                     Wrong output?
-                                     ↓
-                                Check expected behavior
-                                     ↓
-                                Check control signals
-                                     ↓
-                                Check inputs to module
-                                     ↓
-                                Check signal widths
-                                     ↓
-                                Check connectivity
-                                     ↓
-                                Check clock/reset
-                                     ↓
-                                Check combinational/sequential logic                                                                                */
