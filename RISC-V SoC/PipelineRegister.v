@@ -1,3 +1,5 @@
+// This file contains codes of 4 - Pipeline Registers
+
 module ifidreg(
     input clk,rst,stall,flush,
     input [31:0]instruction_in,pc_in,
@@ -23,6 +25,7 @@ module ifidreg(
                 end
         end
 endmodule
+
 
 module idexreg(
     input [31:0] opa_in,opb_in,immediate_in,pc_in,
@@ -80,6 +83,7 @@ always @(posedge clk or posedge rst)
     end
 endmodule
 
+
 module exmemreg(
     input clk,rst,we_in,wedata_in,
     input [1:0] datamemsig_in,
@@ -127,6 +131,7 @@ module exmemreg(
             end
     end
 endmodule
+
 
 module memwbreg(
     input clk,rst,we_in,
