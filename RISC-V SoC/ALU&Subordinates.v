@@ -1,45 +1,4 @@
-// RV32I ALU Notes
-
-// ALU (Arithmetic Logic Unit)
-// Performs arithmetic and logical operations.
-// It does NOT store data.
-
-// Takes two 32-bit operands (opa, opb).
-// Operation is selected by the ALU control signal.
-
-// The ALU does NOT decode instructions.
-// The instruction decoder generates the ALU control signal
-// from opcode, funct3 and funct7.
-
-// ALU is purely combinational logic.It computes regardless of clock
-// Use always @(*) for combinational behavior.
-// No clock is required.
-
-// Every input change immediately updates the output.
-
-// Typical RV32I operations:
-// ADD
-// SUB
-// AND
-// OR
-// XOR
-// SLL (Shift Left Logical)
-// SRL (Shift Right Logical)
-// SRA (Shift Right Arithmetic)
-// SLT (Set Less Than - Signed)
-// SLTU (Set Less Than - Unsigned)
-
-// ALU outputs one 32-bit result.
-
-// Later additions:
-// Zero flag
-// Overflow flag
-// Carry flag (optional)
-// Negative flag (optional)
-
-// ALU never accesses memory.
-// It only computes results.
-
+// Contains code for ALU, Mux to select operand a, Mux to select data into memory , Next PC Calculator, Stall unit
 module alu(
     input signed [31:0]opa,opb,
     input [4:0] ctrl,
@@ -75,25 +34,6 @@ always @(*)
         endcase
     end 
 endmodule 
-
-module tb;
-reg [31:0] opa,opb;
-reg [4:0] ctrl;
-wire [31:0] data;
-
-alu a1(opa,opb,ctrl,data);
-
-initial begin
-       $monitor("Opa:%b opb:%b ctrl:%b op:%b",opa,opb,ctrl,data);
-       opa = 32'b1; opb = 32'b01010101010101010101010101010101; ctrl = 5'b001;
-#10    ctrl = 5'b010;
- #10   ctrl = 5'b100;
-#10    ctrl = 5'b011;
-#10    ctrl = 5'b110;
-#10    $finish;
-    end
-
-endmodule
 
 //                      ALU Source Mux
 // Purpose:
