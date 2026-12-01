@@ -1,3 +1,5 @@
+// This File contains Memory Controller and SRAM.
+
 module memcontroller(
     input [31:0]awaddr,araddr,sramreadval,
     input [7:0]awlen,arlen,
@@ -389,71 +391,4 @@ module sram(
             if (re)
                 readdata <= sramem[readadress];
         end  
-endmodule
-
-module sramtb;
-    reg we,re,clk;
-    reg [31:0]writedata;
-    reg [3:0] wstrb;
-    reg [9:0]address;
-    wire [31:0]readvalue;
-    
-    sram s1(we,re,clk,wstrb,address,writedata,readvalue);
-    
-    initial begin
-    clk = 1'b0; s1.sramem[150] = 32'd389;
-    #4 address = 10'd100; we = 1'b1;writedata = 32'hffffffff; wstrb = 4'b0111;
-    #2 $display("Write value %b",s1.sramem[100]);
-    #7 address = 10'd150; re = 1'b1; we = 1'b0;
-    #7 $display("Read value %d",readvalue);
-
-    #50 $finish;
-    end
-    
-    always #5 clk = ~clk;
-
-endmodule
-
-module memctrllertb;
-    reg [31:0]awaddr,araddr;
-    reg [7:0]awlen,arlen;
-    reg [2:0]awsize,arsize;
-    reg [1:0]awburst,arburst;
-    reg [3:0]awid,arid;
-    reg wlast,awvalid,arvalid,wvalid,clk,rst,bready,rready;
-    reg [3:0]wstrb;
-    reg [31:0]wdata,sramread;
-    wire awready,arready,wready,wesram,resram,rlast,bvalid,rvalid;
-    wire [1:0] bresp,rresp;
-    wire [3:0]strbsram,bid,readrespid;
-    wire [9:0] sramadress,sramradress;
-    wire [31:0] sramwrite,interval,sramreadval;
-
-    memcontroller mc1(awaddr,araddr,sramreadval,awlen,arlen,awsize,arsize,awburst,arburst,awid,arid,
-    wlast,awvalid,arvalid,wvalid,clk,rst,bready,rready,wstrb,wdata,sramread,awready,arready,wready,wesram,
-    resram,rlast,bvalid,rvalid,bresp,rresp,strbsram,bid,readrespid,sramwadress,sramradress,sramwrite,interval);
-    sram s1(wesram,resram,clk,strbsram,sramwadress,sramradress,sramwrite,sramreadval);   
-        initial begin
-            clk = 1'b0;
-            rst = 1'b1;
-//            s1.sramem[25] = 32'd370;
-//            s1.sramem[26] = 32'd100;
-//            s1.sramem[27] = 32'd182;
-//            s1.sramem[28] = 32'd156;
-//            s1.sramem[29] = 32'd450;
-            #1 araddr = 32'd100;
-            arlen  = 3;
-            arsize = 2;
-            arvalid = 1'b1;
-            arid = 5;
-            #8 rst = 1'b0; 
-            #150 rready = 1'b1;
-            $display("SRAM output %b time %0t",sramreadval,$time);
-     #100   $display("SRAM output %b time %0t",sramreadval,$time);
-     #60    $display("SRAM output %b time %0t",sramreadval,$time);
-     #100   $display("SRAM output %b time %0t",sramreadval,$time);
-     #400   $finish;
-        end
-        
-always #5 clk = ~clk;
 endmodule
